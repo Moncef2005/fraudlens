@@ -1,0 +1,4 @@
+﻿Detecteur,ROC-AUC val,PR-AUC val,ROC-AUC test,PR-AUC test,Gain PR-AUC vs hasard (test),Fraudes dans le top 1% (test),Precision top 1% (test),Fraudes dans le top 5% (test),Precision (seuil val),Rappel (seuil val),FP,FN,Instabilite KS (normales val vs test),Entrainement (s)
+Isolation Forest,0.938356,0.568529,0.93844,0.635681,19.106131,0.297468,0.989474,0.60443,0.969419,0.501582,20,630,0.058704,1.20319
+Local Outlier Factor,0.222941,0.010857,0.24235,0.024249,0.728821,0.007911,0.026316,0.015032,0.033286,1.0,36710,0,0.310722,7.499172
+Autoencoder,1.0,1.0,1.0,1.0,30.056171,0.300633,1.0,1.0,1.0,1.0,0,0,0.362694,35.941847

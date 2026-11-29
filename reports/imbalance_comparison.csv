@@ -1,0 +1,6 @@
+﻿Strategie,Lignes train,Fraudes train,PR-AUC val,Seuil,PR-AUC test,ROC-AUC test,Precision test,Rappel test,F1 test,FPR test,FP,FN,Entrainement (s)
+Aucune (sans poids),2653729.0,5781.0,1.0,0.030151,0.999235,0.999604,1.0,0.999209,0.999604,0.0,0.0,1.0,6.864685
+Poids de classes,2653729.0,5781.0,1.0,1.0,0.999235,0.999604,1.0,0.999209,0.999604,0.0,0.0,1.0,6.489756
+Sous-echantillonnage aleatoire,63591.0,5781.0,1.0,0.101649,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.941413
+Sur-echantillonnage aleatoire,2912742.0,264794.0,1.0,0.103709,0.99923,0.999209,0.998418,0.998418,0.998418,5.4e-05,2.0,2.0,8.019044
+SMOTE,2912742.0,264794.0,1.0,0.147719,1.0,1.0,1.0,0.997627,0.998812,0.0,0.0,3.0,7.975819

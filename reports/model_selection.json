@@ -1,0 +1,24 @@
+{
+  "selected_model": "Logistic Regression",
+  "selection_criterion": "PR-AUC sur la validation",
+  "threshold": 0.9031957983970642,
+  "test_metrics": {
+    "PR-AUC val": 1.0,
+    "ROC-AUC val": 1.0,
+    "Seuil": 0.9031957983970642,
+    "PR-AUC test": 0.9933611741553816,
+    "ROC-AUC test": 0.9980075147349603,
+    "Precision test": 1.0,
+    "Rappel test": 0.9849683544303798,
+    "F1 test": 0.9924272618573137,
+    "FPR test": 0.0,
+    "FNR test": 0.015031645569620253,
+    "TP": 1245.0,
+    "FP": 0.0,
+    "FN": 19.0,
+    "TN": 36727.0,
+    "Gain PR-AUC vs hasard (test)": 29.8566332020072,
+    "Entrainement (s)": 6.471405700000105,
+    "Latence (us/transaction)": 0.3209139778142659
+  }
+}

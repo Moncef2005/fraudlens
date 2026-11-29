@@ -1,0 +1,123 @@
+{
+  "n_features": 28,
+  "target": "isFraud",
+  "id_columns_not_features": [
+    "tx_id",
+    "step",
+    "isFraud"
+  ],
+  "features": {
+    "amount": {
+      "groupe": "Montants et soldes",
+      "description": "Montant de la transaction"
+    },
+    "oldbalanceOrg": {
+      "groupe": "Montants et soldes",
+      "description": "Solde de l'émetteur avant la transaction"
+    },
+    "newbalanceOrig": {
+      "groupe": "Montants et soldes",
+      "description": "Solde de l'émetteur après la transaction"
+    },
+    "oldbalanceDest": {
+      "groupe": "Montants et soldes",
+      "description": "Solde du destinataire avant la transaction"
+    },
+    "newbalanceDest": {
+      "groupe": "Montants et soldes",
+      "description": "Solde du destinataire après la transaction"
+    },
+    "type_CASH_IN": {
+      "groupe": "Type (encodage one-hot)",
+      "description": "1 si la transaction est de type CASH_IN"
+    },
+    "type_CASH_OUT": {
+      "groupe": "Type (encodage one-hot)",
+      "description": "1 si la transaction est de type CASH_OUT"
+    },
+    "type_DEBIT": {
+      "groupe": "Type (encodage one-hot)",
+      "description": "1 si la transaction est de type DEBIT"
+    },
+    "type_PAYMENT": {
+      "groupe": "Type (encodage one-hot)",
+      "description": "1 si la transaction est de type PAYMENT"
+    },
+    "type_TRANSFER": {
+      "groupe": "Type (encodage one-hot)",
+      "description": "1 si la transaction est de type TRANSFER"
+    },
+    "err_orig": {
+      "groupe": "Cohérence des soldes",
+      "description": "newbalanceOrig + amount - oldbalanceOrg : vaut 0 si l'émetteur est débité exactement du montant (valable pour TRANSFER et CASH_OUT, les seuls types où la fraude existe)"
+    },
+    "err_dest": {
+      "groupe": "Cohérence des soldes",
+      "description": "oldbalanceDest + amount - newbalanceDest : vaut 0 si le destinataire est crédité exactement du montant (valable pour TRANSFER et CASH_OUT)"
+    },
+    "orig_emptied": {
+      "groupe": "Indicateurs de comportement",
+      "description": "1 si le compte émetteur est vidé (solde final nul, solde initial positif)"
+    },
+    "amount_equals_orig_balance": {
+      "groupe": "Indicateurs de comportement",
+      "description": "1 si le montant égale tout le solde initial de l'émetteur"
+    },
+    "orig_balance_zero": {
+      "groupe": "Indicateurs de comportement",
+      "description": "1 si le solde initial de l'émetteur est nul"
+    },
+    "dest_zero_before": {
+      "groupe": "Indicateurs de comportement",
+      "description": "1 si le solde initial du destinataire est nul"
+    },
+    "dest_unchanged": {
+      "groupe": "Indicateurs de comportement",
+      "description": "1 si le solde du destinataire ne change pas"
+    },
+    "amount_is_zero": {
+      "groupe": "Indicateurs de comportement",
+      "description": "1 si le montant est nul"
+    },
+    "amount_to_orig_balance": {
+      "groupe": "Ratios",
+      "description": "Montant / solde initial de l'émetteur (0 si le solde initial est nul, plafonné à 10)"
+    },
+    "log_amount": {
+      "groupe": "Transformations logarithmiques",
+      "description": "log(1 + montant)"
+    },
+    "log_oldbalanceOrg": {
+      "groupe": "Transformations logarithmiques",
+      "description": "log(1 + solde initial de l'émetteur)"
+    },
+    "log_newbalanceOrig": {
+      "groupe": "Transformations logarithmiques",
+      "description": "log(1 + solde final de l'émetteur)"
+    },
+    "log_oldbalanceDest": {
+      "groupe": "Transformations logarithmiques",
+      "description": "log(1 + solde initial du destinataire)"
+    },
+    "log_newbalanceDest": {
+      "groupe": "Transformations logarithmiques",
+      "description": "log(1 + solde final du destinataire)"
+    },
+    "hour_of_day": {
+      "groupe": "Temps",
+      "description": "Heure de la journée (step modulo 24). Le step brut n'est pas utilisé : il dérive dans le temps."
+    },
+    "orig_prev_count": {
+      "groupe": "Historique du compte (passé uniquement)",
+      "description": "Nombre de transactions précédentes du compte émetteur"
+    },
+    "dest_prev_count": {
+      "groupe": "Historique du compte (passé uniquement)",
+      "description": "Nombre de transactions précédentes reçues par le compte destinataire"
+    },
+    "dest_steps_since_last": {
+      "groupe": "Historique du compte (passé uniquement)",
+      "description": "Heures écoulées depuis la dernière transaction reçue par le destinataire (-1 si aucune)"
+    }
+  }
+}

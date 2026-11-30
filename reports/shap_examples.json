@@ -1,0 +1,132 @@
+{
+  "model": "Logistic Regression",
+  "method": "shap.LinearExplainer",
+  "unit": "log-odds (variables transformees)",
+  "threshold": 0.9031957983970642,
+  "examples": {
+    "Fraude detectee (vrai positif)": {
+      "score": 1.0,
+      "true_label": 1,
+      "contributions": [
+        {
+          "feature": "amount_equals_orig_balance",
+          "value": 1.0,
+          "shap": 65.63116455078125,
+          "effect": "augmente le risque",
+          "description": "1 si le montant égale tout le solde initial de l'émetteur"
+        },
+        {
+          "feature": "dest_steps_since_last",
+          "value": -1.0,
+          "shap": 15.204914093017578,
+          "effect": "augmente le risque",
+          "description": "Heures écoulées depuis la dernière transaction reçue par le destinataire (-1 si aucune)"
+        },
+        {
+          "feature": "dest_unchanged",
+          "value": 1.0,
+          "shap": 6.858882904052734,
+          "effect": "augmente le risque",
+          "description": "1 si le solde du destinataire ne change pas"
+        },
+        {
+          "feature": "dest_zero_before",
+          "value": 1.0,
+          "shap": -5.405078411102295,
+          "effect": "diminue le risque",
+          "description": "1 si le solde initial du destinataire est nul"
+        },
+        {
+          "feature": "oldbalanceDest",
+          "value": 0.0,
+          "shap": 4.515138149261475,
+          "effect": "augmente le risque",
+          "description": "Solde du destinataire avant la transaction"
+        },
+        {
+          "feature": "log_oldbalanceDest",
+          "value": 0.0,
+          "shap": 4.515138149261475,
+          "effect": "augmente le risque",
+          "description": "log(1 + solde initial du destinataire)"
+        },
+        {
+          "feature": "log_newbalanceDest",
+          "value": 0.0,
+          "shap": -1.9586524963378906,
+          "effect": "diminue le risque",
+          "description": "log(1 + solde final du destinataire)"
+        },
+        {
+          "feature": "newbalanceDest",
+          "value": 0.0,
+          "shap": -1.9586501121520996,
+          "effect": "diminue le risque",
+          "description": "Solde du destinataire après la transaction"
+        }
+      ]
+    },
+    "Fraude manquee (faux negatif)": {
+      "score": 7.778168517401241e-19,
+      "true_label": 1,
+      "contributions": [
+        {
+          "feature": "dest_steps_since_last",
+          "value": 482.0,
+          "shap": -49.24983596801758,
+          "effect": "diminue le risque",
+          "description": "Heures écoulées depuis la dernière transaction reçue par le destinataire (-1 si aucune)"
+        },
+        {
+          "feature": "amount_is_zero",
+          "value": 1.0,
+          "shap": 27.952545166015625,
+          "effect": "augmente le risque",
+          "description": "1 si le montant est nul"
+        },
+        {
+          "feature": "dest_unchanged",
+          "value": 1.0,
+          "shap": 6.858882904052734,
+          "effect": "augmente le risque",
+          "description": "1 si le solde du destinataire ne change pas"
+        },
+        {
+          "feature": "dest_zero_before",
+          "value": 1.0,
+          "shap": -5.405078411102295,
+          "effect": "diminue le risque",
+          "description": "1 si le solde initial du destinataire est nul"
+        },
+        {
+          "feature": "log_oldbalanceDest",
+          "value": 0.0,
+          "shap": 4.515138149261475,
+          "effect": "augmente le risque",
+          "description": "log(1 + solde initial du destinataire)"
+        },
+        {
+          "feature": "oldbalanceDest",
+          "value": 0.0,
+          "shap": 4.515138149261475,
+          "effect": "augmente le risque",
+          "description": "Solde du destinataire avant la transaction"
+        },
+        {
+          "feature": "log_amount",
+          "value": 0.0,
+          "shap": -3.9928553104400635,
+          "effect": "diminue le risque",
+          "description": "log(1 + montant)"
+        },
+        {
+          "feature": "amount",
+          "value": 0.0,
+          "shap": -3.9928536415100098,
+          "effect": "diminue le risque",
+          "description": "Montant de la transaction"
+        }
+      ]
+    }
+  }
+}

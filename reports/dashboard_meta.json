@@ -1,0 +1,10 @@
+{
+  "model": "Logistic Regression",
+  "scope": "TRANSFER et CASH_OUT",
+  "threshold_high": 0.9031957983970642,
+  "threshold_moderate": 0.9031957983970642,
+  "moderate_rule": "rappel de validation >= 95%",
+  "n_rows": 280613,
+  "step_min": 521,
+  "step_max": 743
+}

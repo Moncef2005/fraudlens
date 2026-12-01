@@ -1,0 +1,6 @@
+﻿Modele,Entrees,PR-AUC val,PR-AUC test,ROC-AUC test,Precision test,Rappel test,F1 test,FP,FN,Entrainement (s)
+"Reseau de neurones (variables seules, sans graphe)",28 variables,0.999999,0.99988,0.999995,1.0,0.998418,0.999208,0,2,39.377137
+GraphSAGE 1 saut + reseau de neurones,52 variables,1.0,0.999992,1.0,1.0,0.996835,0.998415,0,4,22.014169
+GCN 1 saut + reseau de neurones,36 variables,0.999991,0.998267,0.999559,1.0,0.994462,0.997223,0,7,50.044789
+LightGBM (variables seules),28 variables,1.0,1.0,1.0,1.0,1.0,1.0,0,0,1.1276
+LightGBM (variables + graphe),52 variables,1.0,1.0,1.0,1.0,1.0,1.0,0,0,1.986172

@@ -1,0 +1,37 @@
+{
+  "transactions": 2770409,
+  "accounts": 3277509,
+  "unique_edges": 2770409,
+  "components": 507100,
+  "largest_component": 90,
+  "fraud_components": 8169,
+  "fraud_share_isolated_pairs": 0.376719834408864,
+  "normal_share_isolated_pairs": 0.04521619754716899,
+  "group_means": {
+    "Autres comptes": {
+      "Transactions envoyees": 0.847,
+      "Transactions recues": 0.835356,
+      "Voisins distincts": 1.682356,
+      "PageRank relatif (1 = moyen)": 0.995095,
+      "Taille du groupe": 11.837352
+    },
+    "Emetteurs de fraude": {
+      "Transactions envoyees": 1.001948,
+      "Transactions recues": 0.0,
+      "Voisins distincts": 1.001948,
+      "PageRank relatif (1 = moyen)": 0.581774,
+      "Taille du groupe": 6.793011
+    },
+    "Destinataires de fraude": {
+      "Transactions envoyees": 0.000734,
+      "Transactions recues": 5.656261,
+      "Voisins distincts": 5.656996,
+      "PageRank relatif (1 = moyen)": 3.378534,
+      "Taille du groupe": 6.748929
+    }
+  },
+  "sample_communities": 300,
+  "sample_modularity": 0.9942431232753561,
+  "sample_nodes": 2564,
+  "n_nodes_total": 3277509
+}

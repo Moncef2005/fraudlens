@@ -1,0 +1,5 @@
+﻿Score,PR-AUC test,ROC-AUC test
+Supervise seul,0.992015,0.997986
+Anomalies seules,0.066476,0.599881
+Comportement seul,0.69562,0.97083
+Score combine retenu,0.992015,0.997986

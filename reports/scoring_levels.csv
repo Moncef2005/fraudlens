@@ -1,0 +1,7 @@
+﻿niveau,transactions,fraudes,taux de fraude,part des fraudes,jeu
+Faible,77508,0,0.0,0.0,validation
+Modéré,0,0,,0.0,validation
+Élevé,1181,1168,0.988992,1.0,validation
+Faible,36729,13,0.000354,0.010285,test
+Modéré,0,0,,0.0,test
+Élevé,1262,1251,0.991284,0.989715,test

@@ -19,3 +19,6 @@ models_store/
 *.pkl
 *.joblib
 *.pt
+
+mlflow.db
+mlruns/

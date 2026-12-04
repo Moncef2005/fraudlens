@@ -1,5 +1,5 @@
-
-# Lance PostgreSQL + Redis + Kafka + l'API FraudLens :  docker compose up --build
+# Plateforme FraudLens complete :  docker compose up --build -d
+# Avant le premier lancement, cree un fichier .env (modele : .env.example) avec tes mots de passe et secrets.
 services:
   db:
     image: postgres:16
@@ -32,11 +32,27 @@ services:
     ports:
       - "9092:9092"
 
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.mlflow
+      args:
+        MLFLOW_VERSION: ${MLFLOW_VERSION:?Definis MLFLOW_VERSION dans .env (voir .env.example)}
+    volumes:
+      - fraudlens_mlflow:/mlflow
+    ports:
+      - "5000:5000"
+
   api:
     build: .
     environment:
       DATABASE_URL: postgresql+psycopg2://fraudlens:fraudlens@db:5432/fraudlens
       REDIS_URL: redis://redis:6379/0
+      FRAUDLENS_AUTH: required
+      FRAUDLENS_JWT_SECRET: ${FRAUDLENS_JWT_SECRET:?Definis FRAUDLENS_JWT_SECRET dans .env (voir .env.example)}
+      FRAUDLENS_API_KEY: ${FRAUDLENS_API_KEY:?Definis FRAUDLENS_API_KEY dans .env (voir .env.example)}
+      FRAUDLENS_ADMIN_USER: ${FRAUDLENS_ADMIN_USER:-admin}
+      FRAUDLENS_ADMIN_PASSWORD: ${FRAUDLENS_ADMIN_PASSWORD:?Definis FRAUDLENS_ADMIN_PASSWORD dans .env (voir .env.example)}
     depends_on:
       db:
         condition: service_healthy
@@ -45,5 +61,21 @@ services:
     ports:
       - "8000:8000"
 
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    environment:
+      FRAUDLENS_API_URL: http://api:8000
+    volumes:
+      - ./data/processed:/app/data/processed:ro
+      - ./reports:/app/reports:ro
+      - ./models_store:/app/models_store:ro
+    depends_on:
+      - api
+    ports:
+      - "8501:8501"
+
 volumes:
   fraudlens_pgdata:
+  fraudlens_mlflow:

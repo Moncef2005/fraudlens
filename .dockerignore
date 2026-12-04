@@ -10,3 +10,4 @@ notebooks
 tests
 reports/figures
 .dvc
+.env

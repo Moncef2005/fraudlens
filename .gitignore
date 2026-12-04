@@ -29,3 +29,5 @@ data/raw/*
 !data/raw/paysim/
 data/raw/paysim/*
 !data/raw/paysim/*.dvc
+
+.env.old

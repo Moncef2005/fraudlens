@@ -5,6 +5,7 @@ Chaque onglet est une fonction qui s'affiche avec Streamlit ; la lecture de l'AP
 from __future__ import annotations
 
 import json
+import os
 
 import httpx
 import pandas as pd
@@ -155,7 +156,7 @@ def render_live_tab() -> None:
     st.subheader("Temps réel : alertes et indicateurs de l'API")
     st.caption("Cet onglet lit l'API en direct (alertes enregistrées par le simulateur ou le consommateur Kafka) "
                "et permet à l'analyste de traiter les alertes.")
-    url = st.text_input("Adresse de l'API", value="http://127.0.0.1:8000", key="live_api_url")
+    url = st.text_input("Adresse de l'API", value=os.getenv("FRAUDLENS_API_URL", "http://127.0.0.1:8000"), key="live_api_url")
     key = st.text_input("Clé d'API (si l'API en exige une)", value="", type="password", key="live_api_key")
     token = st.session_state.get("live_token")
     if token:

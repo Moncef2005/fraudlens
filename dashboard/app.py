@@ -16,6 +16,7 @@ import streamlit as st
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from fraudlens.core.config import PROCESSED_DIR, REPORTS_DIR, ROOT_DIR
+from fraudlens.dashboard.extra_tabs import render_combined_tab, render_graph_tab, render_live_tab
 from fraudlens.dashboard.logic import LEVELS, assign_risk_level, performance_by_window, risk_only
 from fraudlens.explain.shap_utils import compute_shap_values, top_contributions
 from fraudlens.features.build import FEATURE_COLUMNS, FEATURE_DOC
@@ -95,8 +96,8 @@ st.caption(
     "pendant son entraînement. Types CASH_IN, DEBIT et PAYMENT : aucune fraude observée, score nul."
 )
 
-tab_overview, tab_explorer, tab_analysis, tab_perf, tab_graph = st.tabs(
-    ["Vue d'ensemble", "Explorateur", "Analyse d'une transaction", "Performance des modèles", "Graphe"]
+tab_overview, tab_explorer, tab_analysis, tab_perf, tab_graph, tab_combined, tab_live = st.tabs(
+    ["Vue d'ensemble", "Explorateur", "Analyse d'une transaction", "Performance des modèles", "Graphe", "Score combin\u00e9", "Temps r\u00e9el (API)"]
 )
 
 # ------------------------------------------------------------------ vue d'ensemble
@@ -259,5 +260,10 @@ with tab_perf:
 
 # ------------------------------------------------------------------ graphe
 with tab_graph:
-    st.subheader("Graphe des transactions")
-    st.info("Cette partie sera ajoutée à l'étape suivante : construction du graphe des comptes et visualisation des relations.")
+    render_graph_tab()
+
+with tab_combined:
+    render_combined_tab(df)
+
+with tab_live:
+    render_live_tab()

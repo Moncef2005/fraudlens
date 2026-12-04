@@ -1,4 +1,3 @@
-
 """Suivi des experiences et registre de modeles avec MLflow (cahier des charges, niveau 3).
 
 Ce script NE reentraine rien : il lit les resultats deja produits (etapes 4 a 10) et les enregistre dans MLflow :
@@ -11,6 +10,7 @@ Visualisation : mlflow ui --backend-store-uri sqlite:///mlflow.db
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -21,7 +21,8 @@ from mlflow import MlflowClient
 ROOT = Path(__file__).resolve().parents[3]
 REPORTS = ROOT / "reports"
 MODELS = ROOT / "models_store"
-TRACKING_URI = f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}"
+REMOTE_URI = os.getenv("MLFLOW_TRACKING_URI")   # ex. http://localhost:5000 : serveur MLflow (Docker) a la place de la base locale
+TRACKING_URI = REMOTE_URI or f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}"
 EXPERIMENT = "fraudlens"
 REGISTERED_NAME = "fraudlens-risk-engine"
 
@@ -71,7 +72,10 @@ def _log_files(paths: list[Path], folder: str) -> None:
 def main() -> None:
     mlflow.set_tracking_uri(TRACKING_URI)
     if mlflow.get_experiment_by_name(EXPERIMENT) is None:
-        mlflow.create_experiment(EXPERIMENT, artifact_location=(ROOT / "mlruns").as_uri())
+        if REMOTE_URI:   # le serveur choisit lui-meme ou ranger les fichiers
+            mlflow.create_experiment(EXPERIMENT)
+        else:
+            mlflow.create_experiment(EXPERIMENT, artifact_location=(ROOT / "mlruns").as_uri())
     mlflow.set_experiment(EXPERIMENT)
 
     selection = _read_json(REPORTS / "model_selection.json")
@@ -121,7 +125,10 @@ def main() -> None:
         description="Version enregistree depuis models_store/ (best_model + anomaly_models)")
     client.set_registered_model_alias(REGISTERED_NAME, "production", mv.version)
     print(f"\nModel Registry : {REGISTERED_NAME} version {mv.version} (alias 'production')")
-    print("Visualiser : mlflow ui --backend-store-uri sqlite:///mlflow.db  puis http://localhost:5000")
+    if REMOTE_URI:
+        print(f"Visualiser : {REMOTE_URI}")
+    else:
+        print("Visualiser : mlflow ui --backend-store-uri sqlite:///mlflow.db  puis http://localhost:5000")
 
 
 if __name__ == "__main__":

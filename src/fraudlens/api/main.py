@@ -43,6 +43,8 @@ from fraudlens.api.pipeline import (
 )
 from fraudlens.api.schemas import PredictRequest, TransactionIn
 from fraudlens.api.cache import METRICS_TTL_SECONDS, cached_json
+from fraudlens.api.alerts import register_alert_routes
+from fraudlens.api.auth import bootstrap_admin, check_access, register_auth_routes
 from fraudlens.scoring.engine import RiskScorer
 
 LEVELS = ("Faible", "Modéré", "Élevé")
@@ -57,6 +59,7 @@ def create_app(engine=None, scorer=None) -> FastAPI:
         Base.metadata.create_all(db_engine)
         app.state.engine = db_engine
         app.state.session_factory = make_session_factory(db_engine)
+        bootstrap_admin(app.state.session_factory)
         app.state.scorer, app.state.scorer_error = scorer, None
         if scorer is None:
             try:
@@ -77,10 +80,9 @@ def create_app(engine=None, scorer=None) -> FastAPI:
         with request.app.state.session_factory() as session:
             yield session
 
-    def require_key(x_api_key: str | None = Header(default=None)) -> None:
-        expected = os.getenv("FRAUDLENS_API_KEY")
-        if expected and x_api_key != expected:
-            raise HTTPException(status_code=401, detail="Cle d'API absente ou invalide (en-tete X-API-Key).")
+    def require_key(request: Request, x_api_key: str | None = Header(default=None),
+                    authorization: str | None = Header(default=None)) -> None:
+        check_access(request, x_api_key, authorization)
 
     def tx_dict(tx: Transaction) -> dict:
         return {
@@ -262,6 +264,8 @@ def create_app(engine=None, scorer=None) -> FastAPI:
             "evaluation_on_labelled": evaluation,
         }
 
+    register_alert_routes(app, get_session, require_key)
+    register_auth_routes(app, get_session)
     return app
 
 

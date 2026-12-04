@@ -18,6 +18,7 @@ from fraudlens.anomaly.utils import ecdf_normalize
 from fraudlens.core.config import PROCESSED_DIR, REPORTS_DIR, ROOT_DIR
 from fraudlens.dashboard.logic import assign_risk_level, moderate_threshold, risk_only
 from fraudlens.features.build import FEATURE_COLUMNS, TYPES
+from fraudlens.scoring.engine import RiskScorer
 
 MODELS_DIR = ROOT_DIR / "models_store"
 DATA_PATH = PROCESSED_DIR / "dashboard_scored.parquet"
@@ -70,6 +71,11 @@ def main() -> None:
         arr[risk_mask] = ecdf_normalize(anomaly_scores[name], anomaly["reference_quantiles"][name])
         df[col] = arr
     df["anom_max"] = df[list(ANOMALY_COLUMNS.values())].max(axis=1)
+
+    # Score de risque combine (0-100) : meme moteur que l'API (etape 10)
+    comp = RiskScorer.from_artifacts().score(df[FEATURE_COLUMNS])
+    df["risk_score"] = comp["risk_score"].to_numpy()
+    df["risk_level"] = comp["level"].to_numpy()
 
     # Seuils : eleve = seuil du modele (meilleur F1 en validation) ; modere = rappel de validation >= 95 %
     val_risk = risk_only(df[df["split"] == "val"])

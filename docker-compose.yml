@@ -1,0 +1,31 @@
+
+# Lance PostgreSQL + l'API FraudLens :  docker compose up --build
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: fraudlens
+      POSTGRES_PASSWORD: fraudlens
+      POSTGRES_DB: fraudlens
+    volumes:
+      - fraudlens_pgdata:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"          # 5433 cote machine pour ne pas gener un PostgreSQL deja installe
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fraudlens -d fraudlens"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg2://fraudlens:fraudlens@db:5432/fraudlens
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+volumes:
+  fraudlens_pgdata:

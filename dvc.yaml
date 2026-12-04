@@ -1,0 +1,50 @@
+
+# Pipeline reproductible FraudLens (DVC). Visualiser : dvc dag
+# Chaque etape declare ce qu'elle lit (deps) et ce qu'elle produit (outs) : DVC sait ce qui doit etre relance.
+stages:
+  prepare:
+    cmd: python -m fraudlens.data.prepare
+    deps:
+      - data/raw/paysim/PS_20174392719_1491204439457_Log.csv
+      - src/fraudlens/data/prepare.py
+    outs:
+      - data/processed/train.parquet
+      - data/processed/val.parquet
+      - data/processed/test.parquet
+  features:
+    cmd: python -m fraudlens.features.build
+    deps:
+      - data/processed/train.parquet
+      - data/processed/val.parquet
+      - data/processed/test.parquet
+      - src/fraudlens/features/build.py
+    outs:
+      - data/processed/features_train.parquet
+      - data/processed/features_val.parquet
+      - data/processed/features_test.parquet
+  train:
+    cmd: python -m fraudlens.models.train
+    deps:
+      - data/processed/features_train.parquet
+      - data/processed/features_val.parquet
+      - data/processed/features_test.parquet
+      - src/fraudlens/models/train.py
+    outs:
+      - models_store/best_model.joblib
+  anomaly:
+    cmd: python -m fraudlens.anomaly.detect
+    deps:
+      - data/processed/features_train.parquet
+      - data/processed/features_val.parquet
+      - src/fraudlens/anomaly/detect.py
+    outs:
+      - models_store/anomaly_models.joblib
+  scoring:
+    cmd: python -m fraudlens.scoring.fit_scoring
+    deps:
+      - models_store/best_model.joblib
+      - models_store/anomaly_models.joblib
+      - src/fraudlens/scoring/fit_scoring.py
+      - src/fraudlens/scoring/engine.py
+    outs:
+      - reports/scoring_config.json

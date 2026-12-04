@@ -1,4 +1,4 @@
-﻿.venv/
+.venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
@@ -7,13 +7,12 @@ __pycache__/
 .ruff_cache/
 .env
 
-# Données lourdes (seront versionnées avec DVC plus tard)
-data/raw/*
+# Donn?es lourdes (seront versionn?es avec DVC plus tard)
 data/processed/*
 data/external/*
 !data/**/.gitkeep
 
-# Modèles et expériences
+# Mod?les et exp?riences
 mlruns/
 models_store/
 *.pkl
@@ -22,3 +21,11 @@ models_store/
 
 mlflow.db
 mlruns/
+data/*
+!data/raw/
+data/raw/*
+!data/raw/*.dvc
+!data/raw/.gitignore
+!data/raw/paysim/
+data/raw/paysim/*
+!data/raw/paysim/*.dvc

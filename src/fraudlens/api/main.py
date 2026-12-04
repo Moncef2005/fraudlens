@@ -42,6 +42,7 @@ from fraudlens.api.pipeline import (
     store_transaction,
 )
 from fraudlens.api.schemas import PredictRequest, TransactionIn
+from fraudlens.api.cache import METRICS_TTL_SECONDS, cached_json
 from fraudlens.scoring.engine import RiskScorer
 
 LEVELS = ("Faible", "Modéré", "Élevé")
@@ -221,6 +222,9 @@ def create_app(engine=None, scorer=None) -> FastAPI:
 
     @app.get("/metrics", dependencies=[Depends(require_key)])
     def metrics(session=Depends(get_session)):
+        return cached_json("fraudlens:metrics", METRICS_TTL_SECONDS, lambda: compute_metrics(session))
+
+    def compute_metrics(session):
         n_tx = session.scalar(select(func.count()).select_from(Transaction))
         engine_rows = select(Prediction).where(Prediction.model_name == ENGINE_MODEL_NAME).subquery()
         n_analyzed = session.scalar(select(func.count()).select_from(engine_rows))

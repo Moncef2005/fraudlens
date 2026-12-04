@@ -1,5 +1,5 @@
 
-# Lance PostgreSQL + l'API FraudLens :  docker compose up --build
+# Lance PostgreSQL + Redis + Kafka + l'API FraudLens :  docker compose up --build
 services:
   db:
     image: postgres:16
@@ -17,12 +17,30 @@ services:
       timeout: 5s
       retries: 10
 
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  kafka:
+    image: apache/kafka:3.9.0   # un seul noeud, sans ZooKeeper (mode KRaft), accessible depuis la machine sur localhost:9092
+    ports:
+      - "9092:9092"
+
   api:
     build: .
     environment:
       DATABASE_URL: postgresql+psycopg2://fraudlens:fraudlens@db:5432/fraudlens
+      REDIS_URL: redis://redis:6379/0
     depends_on:
       db:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     ports:
       - "8000:8000"

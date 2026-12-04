@@ -1,0 +1,29 @@
+{
+  "review_cost": 5.0,
+  "transactions": 89478,
+  "frauds": 1264,
+  "total_fraud_amount": 2164451586.7157745,
+  "no_model_loss": 2164451586.7157745,
+  "optimal": {
+    "threshold": 0.0,
+    "alerts": 89478.0,
+    "frauds_caught": 1264.0,
+    "frauds_missed": 0.0,
+    "false_alerts": 88214.0,
+    "amount_saved": 2164451586.7157745,
+    "amount_missed": 0.0,
+    "review_cost_total": 447390.0,
+    "net_gain": 2164004196.7157745
+  },
+  "current_high_level": {
+    "threshold": 53.05197762622169,
+    "alerts": 1262,
+    "frauds_caught": 1251,
+    "frauds_missed": 13,
+    "false_alerts": 11,
+    "amount_saved": 2155486663.645462,
+    "amount_missed": 8964923.0703125,
+    "review_cost_total": 6310.0,
+    "net_gain": 2155480353.645462
+  }
+}

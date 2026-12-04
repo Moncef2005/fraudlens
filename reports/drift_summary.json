@@ -1,0 +1,26 @@
+{
+  "reference": "features_train",
+  "psi_thresholds": {
+    "moderate": 0.1,
+    "high": 0.25
+  },
+  "fraud_rate_train": 0.0009505086067806235,
+  "fraud_rate_val": 0.006110864048970623,
+  "fraud_rate_test": 0.014126377433559087,
+  "by_dataset": {
+    "test": {
+      "stable": 26,
+      "moderate": 0,
+      "high": 2,
+      "psi_max": 1.8052585431833048,
+      "variable_max": "dest_steps_since_last"
+    },
+    "validation": {
+      "stable": 26,
+      "moderate": 1,
+      "high": 1,
+      "psi_max": 1.4990953926311104,
+      "variable_max": "dest_steps_since_last"
+    }
+  }
+}
